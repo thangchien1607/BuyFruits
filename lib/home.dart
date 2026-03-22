@@ -89,9 +89,10 @@ class _HomePageState extends State<HomePage> {
                                 }
                               });
                             },
-                            child: Text(
-                              " - ", 
-                              style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold, color: _quantity > 1 ? Colors.green : Colors.grey), // Đổi màu khi không thể giảm số lượng
+                            child: Icon(  
+                              Icons.remove,
+                              color: _quantity > 1 ? Colors.green : Colors.grey,
+                              size: 40,
                             ),
                           ),
                           GestureDetector(
@@ -114,9 +115,10 @@ class _HomePageState extends State<HomePage> {
                                 }
                               });
                             },
-                            child: Text(
-                              " + ", 
-                              style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold, color: _quantity < 5 ? Colors.green : Colors.grey), 
+                            child: Icon(
+                              Icons.add,
+                              color: _quantity < 5 ? Colors.green : Colors.grey,
+                              size: 40,
                             ),
                         ),
                          
