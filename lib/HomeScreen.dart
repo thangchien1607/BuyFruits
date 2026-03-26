@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:thang/account.dart';
+import 'package:thang/explore.dart';
+import 'package:thang/home.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -30,11 +32,16 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: SizedBox(
-                height: 80,
-                width: 100,
-                child: Image.asset(imagePath, fit: BoxFit.contain),
+            GestureDetector(
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const HomePage()));
+              },
+              child: Center(
+                child: SizedBox(
+                  height: 80,
+                  width: 100,
+                  child: Image.asset(imagePath, fit: BoxFit.contain),
+                ),
               ),
             ),
             Text(name, style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -235,7 +242,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final List<Widget> danhSachCacTrang = [
       _buildtrangchu(),                         // Vị trí 0: Home
-      const Center(child: Text("Trang Explore")), // Vị trí 1: Explore
+      const Explore(), // Vị trí 1: Explore
       const Center(child: Text("Trang Cart")),    // Vị trí 2: Cart
       const Center(child: Text("Trang Favorite")),// Vị trí 3: Favorite
       const Account(),                          // Vị trí 4: Account

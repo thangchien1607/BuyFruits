@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:thang/main.dart';
+
+
 class Account extends StatefulWidget {
   const Account({super.key});
 
@@ -9,26 +11,18 @@ class Account extends StatefulWidget {
 
 class _AccountState extends State<Account> {
 
-  Widget _buildAccountInfo(String title, String value) {
-    return Container(
-      padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.account_circle, color: Colors.green, size: 40),
-                  Text("Order", style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black)),
-                ],
-              ),
-              Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 20),
-            ],
-          ),
-        ],
-      ),
+  Widget _accountbuild (IconData icon, String title) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            Icon(icon, color: Colors.green, size: 40),
+            Text(title, style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black)),
+          ],
+        ),
+        Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 20),
+      ],
     );
   }
 
@@ -41,83 +35,49 @@ class _AccountState extends State<Account> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Icon(Icons.account_circle, color: Colors.green, size: 40),
-                  Text("Order", style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black)),
-                ],
+              Container(
+                height: 80,
+                width: 80,
+                padding: EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color.fromARGB(255, 255, 255, 255),
+                ),
+                child: Image.asset("assets/images/carrot.png", fit: BoxFit.cover),
               ),
-              Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 20),
+
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("John Doe", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  Text("jin", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300)),
+            ],
+              ),
             ],
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Row(
-                children: [
-                  Icon(Icons.account_circle, color: Colors.green, size: 40),
-                  Text("Order", style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black)),
-                ],
-              ),
-              Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 20),
+              _accountbuild(Icons.account_circle, "Order"),
+              _accountbuild(Icons.account_balance_wallet, "My Details"),
+              _accountbuild(Icons.add_location_rounded, "Delivery Address"),
+              _accountbuild(Icons.payment, "Payment Method"),
+              _accountbuild(Icons.local_offer, "Promo Code"),
+              _accountbuild(Icons.circle_notifications_outlined, "Notification"),
+              _accountbuild(Icons.help_outline, "Help"),
+              _accountbuild(Icons.info_outline, "About"),
             ],
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.account_circle, color: Colors.green, size: 40),
-                  Text("Order", style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black)),
-                ],
-              ),
-              Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 20),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.account_circle, color: Colors.green, size: 40),
-                  Text("Order", style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black)),
-                ],
-              ),
-              Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 20),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.account_circle, color: Colors.green, size: 40),
-                  Text("Order", style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black)),
-                ],
-              ),
-              Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 20),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.account_circle, color: Colors.green, size: 40),
-                  Text("Order", style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black)),
-                ],
-              ),
-              Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 20),
-            ],
-          ),
+        
+          
           SizedBox(
             width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: CheckValid() ? Colors.green : Colors.grey,
+                    backgroundColor: Colors.grey,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -132,11 +92,8 @@ class _AccountState extends State<Account> {
     );
   }
   void onSignupClicked() {
-    // Handle sign up logic here
+    Navigator.push(context, MaterialPageRoute(builder: (context) =>  LoginPage()));
   }
-  bool CheckValid() {
-    // Implement your validation logic here
-    return true; // Return true if valid, false otherwise
-  }
+
 
 }
