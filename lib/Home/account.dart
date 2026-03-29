@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:thang/main.dart';
+import 'package:thang/Login/login.dart';
 
 
 class Account extends StatefulWidget {
@@ -82,7 +82,7 @@ class _AccountState extends State<Account> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  onPressed: onSignupClicked,
+                  onPressed: onLogoutClicked,
                   child: Text("Log Out", style: TextStyle(fontSize: 15, color: Colors.white)),
                 ),
           ),
@@ -91,8 +91,12 @@ class _AccountState extends State<Account> {
       ),
     );
   }
-  void onSignupClicked() {
-    Navigator.push(context, MaterialPageRoute(builder: (context) =>  LoginPage()));
+  void onLogoutClicked() {
+    Navigator.pushNamedAndRemoveUntil(
+      context, 
+      '/login', 
+      (route) => false,
+    );
   }
 
 

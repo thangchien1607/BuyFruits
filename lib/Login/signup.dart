@@ -95,7 +95,7 @@ class _SignupState extends State<Signup> {
                   suffixIcon: TextButton(
                   onPressed: onShowPasswordClicked,
                   child:
-                     _showPassword ? Image.asset("assets/images/show.png", width: 26, height: 26, fit: BoxFit.contain) : Image.asset("assets/images/hide.jpg", width: 26, height: 26, fit: BoxFit.contain),
+                     _showPassword ? Image.asset("assets/images/show.png", width: 26, height: 26, fit: BoxFit.contain) : Image.asset("assets/images/hide.png", width: 26, height: 26, fit: BoxFit.contain),
       ),
       
     ),

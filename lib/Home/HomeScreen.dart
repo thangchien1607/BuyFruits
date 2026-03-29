@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:thang/account.dart';
-import 'package:thang/explore.dart';
-import 'package:thang/home.dart';
+import 'package:thang/Home/account.dart';
+import 'package:thang/Home/explore.dart';
+import 'package:thang/Home/home.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

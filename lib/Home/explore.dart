@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:thang/main.dart';
 
 class Explore extends StatefulWidget {
   const Explore({super.key});
