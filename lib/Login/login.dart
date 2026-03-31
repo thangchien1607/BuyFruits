@@ -28,7 +28,6 @@ class _LoginPageState extends State<LoginPage> {
   void initState() {
     super.initState();
     _emailFocusNode.addListener(() {
-      // Đã thêm điều kiện: Chỉ check khi người dùng BỎ CHỌN (mất focus) ô email
       if (!_emailFocusNode.hasFocus) {
         setState(() {
           if (_emailController.text.isNotEmpty) {
@@ -72,18 +71,21 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
       return BlocListener<LoginCubit, LoginState>(
+        listenWhen: (previous, current) {
+          return previous.isLoading == true && current.isLoading == false;
+        },
         listener: (context, state) {
-        // Lắng nghe: Nếu Cubit báo đăng nhập thành công thì mới chuyển trang
-        if (state.isLoginSuccess) {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => HomeScreen()));
-        } 
-        // Thêm đoạn này nếu muốn báo lỗi sai tài khoản
-        else if (state.emailError.isEmpty && state.passwordError.isEmpty && !state.isLoading) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Sai email hoặc mật khẩu!')),
-          );
-        }
-      },
+          if (state.isLoginSuccess) {
+            Navigator.pushReplacement(
+              context, 
+              MaterialPageRoute(builder: (context) => HomeScreen())
+            );
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Sai email hoặc mật khẩu!')),
+            );
+          }
+        },
         child: Scaffold(
           body: Container(
             padding: EdgeInsets.fromLTRB(30, 0, 30, 0),
