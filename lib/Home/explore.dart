@@ -17,7 +17,7 @@ class _ExploreState extends State<Explore> {
       ),
       child: Container(
         height: 200,
-        width: 160, // Kích thước chuẩn để vuốt ngang trên điện thoại
+        width: 160, 
         padding: EdgeInsets.all(15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),

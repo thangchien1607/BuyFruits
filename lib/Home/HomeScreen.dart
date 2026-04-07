@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:thang/Home/account.dart';
 import 'package:thang/Home/explore.dart';
 import 'package:thang/Home/home.dart';
+import 'package:thang/Home/Cubit/Cubit_Home/Home_Loading_Cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:thang/Home/Cubit/Cubit_Home/Home_Loading_State.dart';
+import 'package:thang/Home/Cart.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       child: Container(
         height: 200,
-        width: 160, // Kích thước chuẩn để vuốt ngang trên điện thoại
+        width: 160,
         padding: EdgeInsets.all(15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
@@ -60,180 +64,193 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildtrangchu() {
-      return SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Container(
-          padding: EdgeInsets.fromLTRB(30, 0, 30, 0),
-          color: Colors.white,
-          constraints: BoxConstraints(
-            minHeight: MediaQuery.of(context).size.height,
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(0, 50, 0, 30),
-                child: Center(
-                  child: Container(
-                    height: 100,
-                    width: 100,
-                    padding: EdgeInsets.all(15),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: const Color.fromARGB(255, 255, 255, 255),
-                    ),
-                    child: Image.asset("assets/images/carrot.png", fit: BoxFit.cover),
-                  ),
+      return BlocProvider(
+        create: (_) => HomeLoadingCubit(),  
+        child: BlocBuilder<HomeLoadingCubit, HomeLoadingState>(
+          builder: (context, state) {
+            if (state.isLoading) {
+              return const Scaffold(
+                body: Center(
+                  child: CircularProgressIndicator(),
                 ),
+              );
+            }
+            return SingleChildScrollView(
+              scrollDirection: Axis.vertical,
+              child: Container(
+                padding: EdgeInsets.fromLTRB(30, 0, 30, 0),
+                color: Colors.white,
+              constraints: BoxConstraints(
+                minHeight: MediaQuery.of(context).size.height,
               ),
-
-              Row(
-                children: [
-                  Icon(Icons.search, color: Colors.grey,),
-                  SizedBox(width: 10,),
-                  Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        labelText: "Search Store",
-                        hintText: "Search Store",
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 30,),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text("Exclusive Offer", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
-                  GestureDetector(
-                    onTap: (){},
-                    child: Text("See All", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300, color: Colors.orange),),
-                  ),
-                ],
-              ),
-              SizedBox(height: 15,),
-              
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    _buildProductCard("assets/images/banana.jpg", "Organic Banana", "7pcs, Priceg", "\$4.99"),
-                    SizedBox(width: 15),
-                    _buildProductCard("assets/images/apple.png", "Red Apple", "1kg, Priceg", "\$4.99"),
-                    SizedBox(width: 15),
-                    // Thử thêm 1 thẻ nữa xem cuộn mượt không nhé
-                    _buildProductCard("assets/images/banana.jpg", "Fresh Banana", "5pcs, Priceg", "\$4.99"), 
-                  ],
-                ),
-              ),
-
-              SizedBox(height: 30,),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text("Best Selling", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
-                  GestureDetector(
-                    onTap: (){},
-                    child: Text("See All", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300, color: Colors.orange),),
-                  ),
-                ],
-              ),
-              SizedBox(height: 15,),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    _buildProductCard("assets/images/bellpepper.jpg", "Bell Pepper Red", "1kG, Priceg", "\$4.99"),
-                    SizedBox(width: 15),
-                    _buildProductCard("assets/images/ginger.jpg", "Ginger", "250gm, Priceg", "\$4.99"),
-                    SizedBox(width: 15),
-                    _buildProductCard("assets/images/bellpepper.jpg", "Fresh Avocado", "3pcs, Priceg", "\$4.50"), 
-                  ],
-                ),
-              ),
-              
-              SizedBox(height: 30,),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text("Groceries", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
-                  GestureDetector(
-                    onTap: (){},
-                    child: Text("See All", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300, color: Colors.orange),),
-                  ),
-                ],
-              ),
-              SizedBox(height: 15,),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    Card(
-                      color: Colors.orange,
-                      elevation: 5,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18.0),
-                      ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(0, 50, 0, 30),
+                    child: Center(
                       child: Container(
                         height: 100,
-                        width: 250,
-                        child: 
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Image.asset("assets/images/pulses.jpg", fit: BoxFit.cover, height: 80, width: 80),
-                              Text("Pulses", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white), textAlign: TextAlign.center,),
-                            ],
-                          ),
-                        
+                        width: 100,
+                        padding: EdgeInsets.all(15),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color.fromARGB(255, 255, 255, 255),
+                        ),
+                        child: Image.asset("assets/images/carrot.png", fit: BoxFit.cover),
                       ),
                     ),
-                    SizedBox(height: 15,),
-                    Card(
-                      color: Colors.orange,
-                      elevation: 5,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18.0),
-                      ),
-                      child: Container(
-                        height: 100,
-                        width: 250,
-                        child: 
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Image.asset("assets/images/rice.jpg", fit: BoxFit.cover, height: 80, width: 80),
-                              Text("Rice", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white), textAlign: TextAlign.center,),
-                            ],
+                  ),
+          
+                  Row(
+                    children: [
+                      Icon(Icons.search, color: Colors.grey,),
+                      SizedBox(width: 10,),
+                      Expanded(
+                        child: TextField(
+                          decoration: InputDecoration(
+                            labelText: "Search Store",
+                            hintText: "Search Store",
+                            border: OutlineInputBorder(),
                           ),
-                        
+                        ),
                       ),
-                    )
-                  ],
-                ),
+                    ],
+                  ),
+                  SizedBox(height: 30,),
+          
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text("Exclusive Offer", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
+                      GestureDetector(
+                        onTap: (){},
+                        child: Text("See All", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300, color: Colors.orange),),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15,),
+                  
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        _buildProductCard("assets/images/banana.jpg", "Organic Banana", "7pcs, Priceg", "\$4.99"),
+                        SizedBox(width: 15),
+                        _buildProductCard("assets/images/apple.png", "Red Apple", "1kg, Priceg", "\$4.99"),
+                        SizedBox(width: 15),
+                        _buildProductCard("assets/images/banana.jpg", "Fresh Banana", "5pcs, Priceg", "\$4.99"), 
+                      ],
+                    ),
+                  ),
+          
+                  SizedBox(height: 30,),
+          
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text("Best Selling", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
+                      GestureDetector(
+                        onTap: (){},
+                        child: Text("See All", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300, color: Colors.orange),),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15,),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        _buildProductCard("assets/images/bellpepper.jpg", "Bell Pepper Red", "1kG, Priceg", "\$4.99"),
+                        SizedBox(width: 15),
+                        _buildProductCard("assets/images/ginger.jpg", "Ginger", "250gm, Priceg", "\$4.99"),
+                        SizedBox(width: 15),
+                        _buildProductCard("assets/images/bellpepper.jpg", "Fresh Avocado", "3pcs, Priceg", "\$4.50"), 
+                      ],
+                    ),
+                  ),
+                  
+                  SizedBox(height: 30,),
+          
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text("Groceries", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
+                      GestureDetector(
+                        onTap: (){},
+                        child: Text("See All", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300, color: Colors.orange),),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15,),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        Card(
+                          color: Colors.orange,
+                          elevation: 5,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18.0),
+                          ),
+                          child: Container(
+                            height: 100,
+                            width: 250,
+                            child: 
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Image.asset("assets/images/pulses.jpg", fit: BoxFit.cover, height: 80, width: 80),
+                                  Text("Pulses", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white), textAlign: TextAlign.center,),
+                                ],
+                              ),
+                            
+                          ),
+                        ),
+                        SizedBox(height: 15,),
+                        Card(
+                          color: Colors.orange,
+                          elevation: 5,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18.0),
+                          ),
+                          child: Container(
+                            height: 100,
+                            width: 250,
+                            child: 
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Image.asset("assets/images/rice.jpg", fit: BoxFit.cover, height: 80, width: 80),
+                                  Text("Rice", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white), textAlign: TextAlign.center,),
+                                ],
+                              ),
+                            
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 15,),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        _buildProductCard("assets/images/beefbone.jpg", "Beef Bone", "1kG, Priceg", "\$4.99"),
+                        SizedBox(width: 15),
+                        _buildProductCard("assets/images/chicken.jpg", "Broiler Chicken", "1kG, Priceg", "\$4.99"),
+                        SizedBox(width: 15),
+                        _buildProductCard("assets/images/carrot.png", "Fresh Garlic", "200gm, Priceg", "\$3.99"), 
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 30,),
+                ],
               ),
-              SizedBox(height: 15,),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    _buildProductCard("assets/images/beefbone.jpg", "Beef Bone", "1kG, Priceg", "\$4.99"),
-                    SizedBox(width: 15),
-                    _buildProductCard("assets/images/chicken.jpg", "Broiler Chicken", "1kG, Priceg", "\$4.99"),
-                    SizedBox(width: 15),
-                    _buildProductCard("assets/images/carrot.png", "Fresh Garlic", "200gm, Priceg", "\$3.99"), 
-                  ],
-                ),
-              ),
-              SizedBox(height: 30,), // Khoảng cách trống dưới cùng cho đỡ sát mép màn hình
-            ],
-          ),
+            ),
+          );
+          }
         ),
       );
   }
@@ -241,14 +258,14 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> danhSachCacTrang = [
-      _buildtrangchu(),                         // Vị trí 0: Home
-      const Explore(), // Vị trí 1: Explore
-      const Center(child: Text("Trang Cart")),    // Vị trí 2: Cart
-      const Center(child: Text("Trang Favorite")),// Vị trí 3: Favorite
-      const Account(),                          // Vị trí 4: Account
+      _buildtrangchu(),
+      const Explore(),
+      const Cart(),
+      const Center(child: Text("Trang Favorite")),
+      const Account(),  
     ];
     return Scaffold(
-      body: danhSachCacTrang[_selectedIndex], // Hiển thị trang tương ứng với mục đã chọn
+      body: danhSachCacTrang[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           selectedItemColor: Colors.green,

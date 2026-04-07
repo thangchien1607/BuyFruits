@@ -109,7 +109,6 @@ class _SignupState extends State<Signup> {
                   Text("By continuing you agree to our ", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300)),
                   GestureDetector(
                     onTap: () {
-                      // Handle Terms of Service tap
                     },
                     child: Text(
                       "Terms of Service",
@@ -119,7 +118,6 @@ class _SignupState extends State<Signup> {
                   Text("and ", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300)),
                   GestureDetector(
                     onTap: () {
-                      // Handle Privacy Policy tap
                     },
                     child: Text(
                       "Privacy Policy",

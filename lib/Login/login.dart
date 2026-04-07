@@ -76,10 +76,7 @@ class _LoginPageState extends State<LoginPage> {
         },
         listener: (context, state) {
           if (state.isLoginSuccess) {
-            Navigator.pushReplacement(
-              context, 
-              MaterialPageRoute(builder: (context) => HomeScreen())
-            );
+            Navigator.pushReplacementNamed(context, '/home');
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Sai email hoặc mật khẩu!')),
