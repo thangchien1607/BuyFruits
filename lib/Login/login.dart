@@ -4,6 +4,7 @@ import 'package:thang/Home/HomeScreen.dart';
 import 'package:thang/Login/Cubit/Login_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:thang/Login/Cubit/login_state.dart';
+import 'package:thang/Login/check_login.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -45,7 +46,7 @@ class _LoginPageState extends State<LoginPage> {
           }
         });
       }
-    });
+    }); 
   }
 
   @override
@@ -58,7 +59,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   bool isValidEmail() {
-    return _emailController.text.length >= 12 && _emailController.text.contains("@gmail.com");
+    return _emailController.text.length >= 12 && _emailController.text.contains("@");
   }
 
   bool isValidPass() {
@@ -71,15 +72,12 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
       return BlocListener<LoginCubit, LoginState>(
-        listenWhen: (previous, current) {
-          return previous.isLoading == true && current.isLoading == false;
-        },
         listener: (context, state) {
-          if (state.isLoginSuccess) {
+          if (state is LoginSuccess) {
             Navigator.pushReplacementNamed(context, '/home');
-          } else {
+          } else if (state is LoginError) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Sai email hoặc mật khẩu!')),
+              SnackBar(content: Text(state.errorMessage)),
             );
           }
         },
@@ -177,7 +175,9 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                       onPressed: onSignInClicked,
-                      child: Text("Log In", style: TextStyle(fontSize: 20, color: Colors.white)),
+                      child:context.watch<LoginCubit>().state is LoginLoading
+                          ? CircularProgressIndicator(color: Colors.white)
+                          : Text("Log In", style: TextStyle(fontSize: 20, color: Colors.white)),
                     ),
                   ),
                 ),

@@ -1,17 +1,21 @@
+import 'package:thang/Home/data/item.dart';
+
 class HomeLoadingState {
-  final String message;
+  final List<Item> items;
   final bool isLoading;
 
-  HomeLoadingState({
-    this.message = '',
-    this.isLoading = false,
-  });
-  HomeLoadingState copyWith({
-    String? message,
-    bool? isLoading,
-  }) {
+  HomeLoadingState({required this.items, required this.isLoading});
+
+  factory HomeLoadingState.initial() {
+    return HomeLoadingState(items: [], isLoading: true);
+  }
+
+  HomeLoadingState copyWith({List<Item>? items, bool? isLoading}) {
     return HomeLoadingState(
-      message: message ?? this.message,
+      items: items ?? this.items,
       isLoading: isLoading ?? this.isLoading,
     );
-}}
+
+  }
+
+}

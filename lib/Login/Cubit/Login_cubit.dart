@@ -1,67 +1,54 @@
 import 'package:bloc/bloc.dart';
 import 'package:thang/Login/Cubit/login_state.dart';
-
+import 'package:dio/dio.dart';
+import 'package:thang/storage/storage.dart';
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit() : super(LoginState());
+  LoginCubit() : super(LoginInit());
 
-  bool _verifyEmail(String email) {
-    return email.length >= 12 && email.contains("@gmail.com");
-  }
+  final Dio dio = Dio();
 
-  bool _verifyPassword(String password) {
-    return password.length >= 6 &&
-        password.contains(RegExp(r'[A-Z]')) &&
-        password.contains(RegExp(r'[a-z]')) &&
-        password.contains(RegExp(r'\d'));
-  }
+  Future<void> login(String email, String password) async {
 
-  void emailChanged() {
-    emit(state.copyWith(emailError: ''));
-  }
+    emit (LoginLoading());
 
-  void passwordChanged() {
-    emit(state.copyWith(passwordError: ''));
-  }
+    try {
+      final response = await dio.post(
+        'https://us-central1-skin-scanner-3c419.cloudfunctions.net/base/v1/auth-service/login',
+        data: {'email': email, 'password': password},
+      );
 
-  void validateEmail(String email) {
-    if (email.isEmpty) return;
-    
-    if (!_verifyEmail(email)) {
-      emit(state.copyWith(emailError: 'Vui lòng nhập đúng định dạng email'));
-    } else {
-      emit(state.copyWith(emailError: ''));
-    }
-  }
+      if (response.statusCode == 200 && response.data != null) {
+        final Map<String, dynamic> responseData = response.data is Map ? response.data as Map<String, dynamic> : {};
+        
+        Map<String, dynamic>? data = responseData;
+        if (responseData.containsKey('data') && responseData['data'] is Map) {
+          data = responseData['data'] as Map<String, dynamic>;
+        }
 
-  void validatePassword(String password) {
-    if (password.isEmpty) return;
+        String? accessToken;
 
-    if (!_verifyPassword(password)) {
-      emit(state.copyWith(passwordError: 'Vui lòng nhập mật khẩu có ít nhất 6 kí tự, chứa ít nhất 1 chữ hoa, 1 chữ thường và 1 số'));
-    } else {
-      emit(state.copyWith(passwordError: ''));
-    }
-  }
+        if (data.containsKey('tokens') && data['tokens'] != null && data['tokens']['accessToken'] != null) {
+          accessToken = data['tokens']['accessToken'];
+        } else if (responseData.containsKey('tokens') && responseData['tokens'] != null && responseData['tokens']['accessToken'] != null) {
+          accessToken = responseData['tokens']['accessToken'];
+        } else if (data.containsKey('token')) {
+          accessToken = data['token'];
+        } else if (data.containsKey('accessToken')) {
+          accessToken = data['accessToken'];
+        }
 
-  bool canSubmit(String email, String password) {
-    return _verifyEmail(email) && _verifyPassword(password);
-  }
-
-  void login(String email, String password) async {
-    validateEmail(email);
-    validatePassword(password);
-
-    if (state.emailError.isNotEmpty || state.passwordError.isNotEmpty) {
-      return;
-    }
-
-    emit(state.copyWith(isLoading: true)); 
-    await Future.delayed(const Duration(seconds: 2)); 
-
-    if (email == "Thang1@gmail.com" && password == "Th12345") {
-      emit(state.copyWith(isLoginSuccess: true, isLoading: false));
-    } else {
-      emit(state.copyWith(isLoginSuccess: false, isLoading: false));
+        if (accessToken != null) {
+          
+          await Storage.saveToken(accessToken);      
+          emit(LoginSuccess()); 
+        } else {
+          emit(LoginError(errorMessage: "Không tìm thấy Token từ server"));
+        }
+      } else {
+        emit(LoginError(errorMessage: "Sai email hoặc mật khẩu"));
+      }
+    } catch (e) {
+      emit(LoginError(errorMessage: "Lỗi kết nối. Vui lòng thử lại."));
     }
   }
 }

@@ -1,27 +1,8 @@
-class LoginState {
-  final String emailError;
-  final String passwordError;
-  final bool isLoading;
-  final bool isLoginSuccess;
-
-  LoginState({
-    this.emailError = '',
-    this.passwordError = '',
-    this.isLoading = false,
-    this.isLoginSuccess = false,
-  });
-
-  LoginState copyWith({
-    String? emailError,
-    String? passwordError,
-    bool? isLoading,
-    bool? isLoginSuccess,
-  }) {
-    return LoginState(
-      emailError: emailError ?? this.emailError,
-      passwordError: passwordError ?? this.passwordError,
-      isLoading: isLoading ?? this.isLoading,
-      isLoginSuccess: isLoginSuccess ?? this.isLoginSuccess,
-    );
+abstract class LoginState {}
+  class LoginInit extends LoginState {}
+  class LoginLoading extends LoginState {}
+  class LoginSuccess extends LoginState {}
+  class LoginError extends LoginState {
+    final String errorMessage;
+    LoginError({required this.errorMessage});
   }
-}

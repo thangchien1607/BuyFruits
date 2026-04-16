@@ -17,6 +17,62 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    context.read<HomeLoadingCubit>().getListData();
+  }
+  Widget _buildApiProductCard(String imageUrl, String name, String subText, String price) {
+    return Card(
+      color: Colors.white,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18.0),
+      ),
+      child: Container(
+        height: 200,
+        width: 160,
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          color: Colors.white,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            GestureDetector(
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const HomePage()));
+              },
+              child: Center(
+                child: SizedBox(
+                  height: 80,
+                  width: 100,
+                  // Dùng Image.network cho dữ liệu từ API
+                  child: Image.network(
+                    imageUrl, 
+                    fit: BoxFit.cover,
+                    // Hiển thị icon xám nếu load ảnh từ server bị lỗi
+                    errorBuilder: (context, error, stackTrace) => const Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
+                  ),
+                ),
+              ),
+            ),
+            Text(name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(subText, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w300)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(price, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black)),
+                const Icon(Icons.add_box, color: Colors.green, size: 30),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
   Widget _buildProductCard(String imagePath, String name, String subText, String price) {
     return Card(
       color: Colors.white,
@@ -64,18 +120,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildtrangchu() {
-      return BlocProvider(
-        create: (_) => HomeLoadingCubit(),  
-        child: BlocBuilder<HomeLoadingCubit, HomeLoadingState>(
-          builder: (context, state) {
-            if (state.isLoading) {
-              return const Scaffold(
-                body: Center(
-                  child: CircularProgressIndicator(),
-                ),
-              );
-            }
-            return SingleChildScrollView(
+      return BlocBuilder<HomeLoadingCubit, HomeLoadingState>(
+        builder: (context, state) {
+          if (state.isLoading) {
+            return const Scaffold(
+              body: Center(
+                child: CircularProgressIndicator(),
+              ),
+            );
+          }
+          return SingleChildScrollView(
               scrollDirection: Axis.vertical,
               child: Container(
                 padding: EdgeInsets.fromLTRB(30, 0, 30, 0),
@@ -119,6 +173,40 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                   SizedBox(height: 30,),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text("Your Scan Results", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
+                      GestureDetector(
+                        onTap: (){},
+                        child: const Text("See All", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300, color: Colors.orange),),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 15,),
+                  
+                  // ĐỔ DỮ LIỆU TỪ STATE VÀO ĐÂY
+                  state.items.isEmpty 
+                    ? const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 20),
+                        child: Text("Bạn chưa có dữ liệu scan nào.", style: TextStyle(color: Colors.grey)),
+                      )
+                    : SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: state.items.map((item) {
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 15),
+                              child: _buildApiProductCard(
+                                item.imageUrl,           // Lấy URL ảnh từ API
+                                item.label,              // Lấy label (VD: Acne)
+                                "Scan: ${item.key.substring(0, 5)}", // Subtext
+                                "Xem chi tiết",          // Giá (thay bằng text)
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ),
           
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -250,8 +338,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           );
-          }
-        ),
+        },
       );
   }
 
