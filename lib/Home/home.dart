@@ -59,10 +59,10 @@ class _HomePageState extends State<HomePage> {
                     children: <Widget> [
                       Text("Natural Red Apple", style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
                       IconButton(
-                        icon: const Icon(Icons.favorite_border), // Truyền icon vào đây
-                        color: _love ? Colors.red : Colors.black,                       // Màu của nút
-                        iconSize: 30.0,                          // Kích thước nút
-                        onPressed: onHeartPressed,                        // Hàm xử lý khi nút được nhấn
+                        icon: const Icon(Icons.favorite_border), 
+                        color: _love ? Colors.red : Colors.black, 
+                        iconSize: 30.0,           
+                        onPressed: onHeartPressed,               
                       ),          
                     ],
                   )
@@ -137,10 +137,10 @@ class _HomePageState extends State<HomePage> {
                     children: <Widget> [
                       Text("Product Details", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                       IconButton(
-                        icon: _details ? Icon(Icons.keyboard_arrow_down) : Icon(Icons.keyboard_arrow_right), // Truyền icon vào đây
-                        color: Colors.black,                       // Màu của nút
-                        iconSize: 30.0,                          // Kích thước nút
-                        onPressed: onPressedDetails,                    // Hàm xử lý khi nút được nhấn
+                        icon: _details ? Icon(Icons.keyboard_arrow_down) : Icon(Icons.keyboard_arrow_right),
+                        color: Colors.black,          
+                        iconSize: 30.0,                       
+                        onPressed: onPressedDetails,         
                       ),
                     ],
                   )
@@ -166,14 +166,14 @@ class _HomePageState extends State<HomePage> {
                         children: [
                           Text("100gr", style: TextStyle(fontSize: 15, fontWeight: FontWeight.w300)),
                           IconButton(
-                            icon: _nutritions ? Icon(Icons.keyboard_arrow_down) : Icon(Icons.keyboard_arrow_right), // Truyền icon vào đây
-                            color: Colors.black,                       // Màu của nút
-                            iconSize: 30.0,                          // Kích thước nút
+                            icon: _nutritions ? Icon(Icons.keyboard_arrow_down) : Icon(Icons.keyboard_arrow_right), 
+                            color: Colors.black,             
+                            iconSize: 30.0,                     
                             onPressed: () {
                               setState(() {
                                 _nutritions = !_nutritions;
                               });
-                            },                    // Hàm xử lý khi nút được nhấn
+                            },        
                           ),
                         ],
                       ),
@@ -191,7 +191,7 @@ class _HomePageState extends State<HomePage> {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          ...List.generate(5, (index) => // Hiển thị 5 sao
+                          ...List.generate(5, (index) =>
                           Icon(
                             Icons.star,
                             color: Colors.orange,
@@ -200,14 +200,14 @@ class _HomePageState extends State<HomePage> {
                             ),),
 
                           IconButton(
-                            icon: _reviews ? Icon(Icons.keyboard_arrow_down) : Icon(Icons.keyboard_arrow_right), // Truyền icon vào đây
-                            color: Colors.black,                       // Màu của nút
-                            iconSize: 30.0,                          // Kích thước nút
+                            icon: _reviews ? Icon(Icons.keyboard_arrow_down) : Icon(Icons.keyboard_arrow_right), 
+                            color: Colors.black,          
+                            iconSize: 30.0,               
                             onPressed: () {
                               setState(() {
                                 _reviews = !_reviews;
                               });
-                            },                    // Hàm xử lý khi nút được nhấn
+                            },                    
                           ),
                         ],
                       ),
@@ -241,12 +241,12 @@ class _HomePageState extends State<HomePage> {
   }
   void onHeartPressed() {
     setState(() {
-      _love = !_love; // Đảo ngược trạng thái yêu thích
+      _love = !_love; 
     });
   }
   void onPressedDetails() {
     setState(() {
-      _details = !_details; // Đảo ngược trạng thái chi tiết
+      _details = !_details; 
     });
   }
 }

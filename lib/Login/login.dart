@@ -4,6 +4,7 @@ import 'package:thang/Home/HomeScreen.dart';
 import 'package:thang/Login/Cubit/Login_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:thang/Login/Cubit/login_state.dart';
+import 'package:thang/Login/check_login.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -28,7 +29,6 @@ class _LoginPageState extends State<LoginPage> {
   void initState() {
     super.initState();
     _emailFocusNode.addListener(() {
-      // Đã thêm điều kiện: Chỉ check khi người dùng BỎ CHỌN (mất focus) ô email
       if (!_emailFocusNode.hasFocus) {
         setState(() {
           if (_emailController.text.isNotEmpty) {
@@ -46,7 +46,7 @@ class _LoginPageState extends State<LoginPage> {
           }
         });
       }
-    });
+    }); 
   }
 
   @override
@@ -59,7 +59,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   bool isValidEmail() {
-    return _emailController.text.length >= 12 && _emailController.text.contains("@gmail.com");
+    return _emailController.text.length >= 12 && _emailController.text.contains("@");
   }
 
   bool isValidPass() {
@@ -73,17 +73,14 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
       return BlocListener<LoginCubit, LoginState>(
         listener: (context, state) {
-        // Lắng nghe: Nếu Cubit báo đăng nhập thành công thì mới chuyển trang
-        if (state.isLoginSuccess) {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => HomeScreen()));
-        } 
-        // Thêm đoạn này nếu muốn báo lỗi sai tài khoản
-        else if (state.emailError.isEmpty && state.passwordError.isEmpty && !state.isLoading) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Sai email hoặc mật khẩu!')),
-          );
-        }
-      },
+          if (state is LoginSuccess) {
+            Navigator.pushReplacementNamed(context, '/home');
+          } else if (state is LoginError) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.errorMessage)),
+            );
+          }
+        },
         child: Scaffold(
           body: Container(
             padding: EdgeInsets.fromLTRB(30, 0, 30, 0),
@@ -178,7 +175,9 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                       onPressed: onSignInClicked,
-                      child: Text("Log In", style: TextStyle(fontSize: 20, color: Colors.white)),
+                      child:context.watch<LoginCubit>().state is LoginLoading
+                          ? CircularProgressIndicator(color: Colors.white)
+                          : Text("Log In", style: TextStyle(fontSize: 20, color: Colors.white)),
                     ),
                   ),
                 ),
