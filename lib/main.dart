@@ -1,37 +1,46 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart'; 
-import 'package:thang/Login/signup.dart';
-import 'package:thang/Home/HomeScreen.dart';
-import 'package:thang/Login/login.dart';
-import 'package:thang/Login/Cubit/Login_cubit.dart'; 
-import 'package:thang/Home/Cubit/Cubit_Home/Home_Loading_Cubit.dart';
-import 'package:thang/Home/Cubit/Cubit_Cart/Cart_Cubit.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:thang/screen/login.dart';
+import 'package:thang/screen/signup.dart';
+import 'package:thang/screen/home_screen.dart';
+import 'package:thang/cubit/login_cubit/auth_cubit.dart';
+import 'package:thang/cubit/cubit_home/home_loading_cubit.dart';
+import 'package:thang/cubit/cubit_cart/cart_cubit.dart';
+import 'package:thang/cubit/cubit_account/account_cubit.dart';
+import 'package:thang/cubit/register_cubit/register_cubit.dart';
+import 'package:thang/screen/splashscreen.dart';
 
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp();
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      initialRoute: '/login',
-      routes: {
-        '/login': (context) => BlocProvider(
-              create: (context) => LoginCubit(),
-              child: const LoginPage(),
-            ),
-        '/signup': (context) => Signup(),
-        '/home': (context) => MultiBlocProvider(
-              providers: [
-                BlocProvider(create: (context) => HomeLoadingCubit()), 
-                BlocProvider(create: (context) => CartCubit()), 
-              ],
-              child: const HomeScreen(),
-            )
-      },
+    return BlocProvider(
+      create: (context) => AuthCubit(),
+      child: MaterialApp(
+        initialRoute: '/splash',
+        routes: {
+          '/splash': (context) => const SplashScreen(),
+          '/login': (context) => const LoginPage(),
+          '/signup': (context) => BlocProvider(
+                create: (context) => RegisterCubit(),
+                child: const Signup(),
+              ),
+          '/home': (context) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(create: (context) => HomeLoadingCubit()), 
+                  BlocProvider(create: (context) => CartCubit()),
+                  BlocProvider(create: (context) => AccountCubit()),
+                ],
+                child: const HomeScreen(),
+              )
+        },
+      ),
     );
   }
 }
